@@ -2,8 +2,20 @@ This is a package of numerous analysis methods.
 
 ***
 Content
-* [Initialization](#Initialization)
-* [AnalysisPackage.diss2csv()](#AnalysisPackage.diss2csv())
+* [Initialization](#initialization)
+* Methods:
+    * [diss2csv()](#analysispackagediss2csv)
+    * [etot2csv()](#analysispackageetot2csv)
+    * [calc_bond()](#analysispackagecalc_bond)
+    * [angle_between()](#analysispackageangle_between)
+    * [angle_signed()](#analysispackageangle_signed)
+    * [calc_angle()](#analysispackagecalc_angle)
+    * [rotation_matrix_given_axis()](#analysispackagerotation_matrix_given_axis)
+    * [rotation_matrix_target_vector()](#analysispackagerotation_matrix_target_vector)
+    * [cwt()](#analysispackagecwt)
+
+
+
 
 ***
 # Initialization
@@ -34,6 +46,7 @@ Content
         * time_step: float  
                     optional, default=0.25. Time step size in whatever unit the original data was using.
 
+# AnalysisPackage.etot2csv
 * AnalysisPackage.etot2csv(etot=None, name=None, pinpoint=None, avg=False, ref_energy=None, unit_out="kcal/mol")  
     This method generates a summary spreadsheet (csv format) for total energy array.
     * Parameters: 
@@ -55,6 +68,7 @@ Content
         * unit_out: string  
                     optional, default="kcal/mol". Output unit.
 
+# AnalysisPackage.calc_bond()
 * AnalysisPackage.calc_bond(select, xyz_raw=None, xyz_name=None, xyz_unit="Bohr", bond_unit="Angstrom", save=False)  
     This method calculates bond length for the atom pairs defined by select array, which is a python list of atomic
     number pairs.
@@ -79,6 +93,7 @@ Content
                     optional, default=False. Save the results into numpy npz package.
     * Returns: a list of numpy arrays, each of which contains the bond lengths of selected atomic pairs for one trajectory.
 
+# AnalysisPackage.angle_between()
 * AnalysisPackage.angle_between(v1, v2)  
     This method calculates the angle between vector v1 and vector v2. This is a vectorized implementation, therefore
     v1, v2, and the result can be multi-dimensional arrays.
@@ -89,6 +104,7 @@ Content
                     second argument. The second vector.
     * Returns: numpy array that contains the angle(s) between v1 and v2.
 
+# AnalysisPackage.angle_signed()
 * AnalysisPackage.angle_signed(v1, v2, n)  
     This method calculates the signed angle from vector v1 and vector v2 referenced to normal vector n. The sign of such
     angle is determined by comparing the cross product (2-D or 3-D cross product) of v1 and v2 with normal vector n. If
@@ -103,6 +119,7 @@ Content
                     third argument. The normal vector that the determination of signs of angles are referenced to.
     * Returns: numpy array that contains the signed angle(s) from v1 to v2 with respect to normal vector n.
 
+# AnalysisPackage.calc_angle()
 * AnalysisPackage.calc_angle(select, xyz_raw=None, xyz_name=None, v_normal=None, signed=True, unit="degree", save=False)  
     This This method calculates bond angles for the atom sets defined by select array, which is a python list of atomic
     number tuples containing three atom numbers, representing three points in space, A, B, C. And the angle will be
@@ -132,6 +149,7 @@ Content
                     optional, default=False. Save the results into numpy npz package.
     * Returns: a list of numpy arrays, each of which contains the bond angles of selected atomic sets for one trajectory.
 
+# AnalysisPackage.rotation_matrix_given_axis()
 * AnalysisPackage.rotation_matrix_given_axis(axis_vector, angle2rotate)  
     The formula for this method is taken from Wikipedia at:  
         https://en.wikipedia.org/wiki/Rotation_matrix#cite_note-5  
@@ -156,6 +174,7 @@ Content
                  That is, suppose we have axis_vector[a,b,...,n,3] and angle2rotate[a,b,...,n], the output array would
                  be rot_mat[a,b,...,n,3,3].
 
+# AnalysisPackage.rotation_matrix_target_vector()
 * AnalysisPackage.rotation_matrix_target_vector(vector1, vector2)  
     This method uses the above method to generate a rotation matrix. The axis of ration is calculated by
         vector1 cross vector2, and the angle to rotate is the signed angle from vector1 to vector2. The result of such
@@ -167,6 +186,7 @@ Content
                     second argument. Second vector.
     * Returns: numpy array. The 3 by 3 rotation matrices are appended to the shared dimensions between two input arrays.
 
+# AnalysisPackage.cwt()
 * AnalysisPackage.cwt(data=None, data_name=None, diss=None, diss_name="diss.npy", axis_time=0, data_reg=False,
                     threshold_reg=1000, msg_print=True, save=False)  
     This method calculates continuous wavelet transformation (CWT) for trajectory data based on dissociation
