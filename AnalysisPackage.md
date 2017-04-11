@@ -26,8 +26,8 @@ uses the above method to generate a rotation matrix.
 calculates continuous wavelet transformation (CWT) for trajectory data based on dissociation
         identification array. 
 
-* Subclass: [class LinearRegression](#classanalysispackagelinearregression)
-    * [Initialization](#initialization)
+* Subclass: [class LinearRegression](#class-analysispackagelinearregression)
+    * [Initialization](#linearregression-initialization)
     * [Attributes](#attributes)
     * Methods:
         * [init_training_set()](#linearregressioninit_training_set)
@@ -265,7 +265,7 @@ calculates continuous wavelet transformation (CWT) for trajectory data based on 
         If x and y are from training set, theta is optimized to reproduce Equation 1; if x is from actual problems with
         no answers, i.e. no y available, optimized theta is used to predict y by using Equation 1.
 
-    # Initialization
+    # LinearRegression Initialization
     * Initialization: AnalysisPackage.LinearRegression(x=None, y=None, random_init=True, feature_norm=True, cost_f=None,
                                                      hyp_f=None, grad_f=None)  
         * Parameters: 
