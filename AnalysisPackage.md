@@ -3,9 +3,9 @@ This is a package of numerous analysis methods.
 ***
 Content
 * [Initialization](#Initialization)
+* [AnalysisPackage.diss2csv()](#AnalysisPackage.diss2csv())
 
 ***
-
 # Initialization
 * Initialization: AnalysisPackage(dir_in, dir_out, ref_energy=None, energy_unit="Hartree")  
     The purpose of this initialization is to set up some commonly used input/output directory and constants.
@@ -20,7 +20,7 @@ Content
                     optional, default=None. Reference energy value for some of the methods in this package.
         * energy_unit: string  
                     optional, default="Hartree". String lable for energy unit used.
-
+# AnalysisPackage.diss2csv()
 * AnalysisPackage.diss2csv(diss=None, name=None, diss_time=True, time_step=0.25)  
     This method generates a summary spreadsheet (csv format) for dissociation identification array.
     * Parameters: 
