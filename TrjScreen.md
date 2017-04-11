@@ -53,5 +53,5 @@ This is a bundle of tests: first test on Mulliken charges to detect very sudden 
                  value=True, or improperly, value=False.
 
 * TrjScreen.screen_bundle(etot, mlk=None, mlk_test_results=None, mlk_trunc=True, n_cutoff=374, charge_threshold=0.9,
-                        n_threshold=94, threshold=0.01, pre_thresh=100) 
+                        n_threshold=94, threshold=0.01, pre_thresh=100)   
     This method combines the previous two tests. All the parameters are kept the same as in the previous two methods.
