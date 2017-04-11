@@ -1,6 +1,6 @@
 Welcome to the trjproc wiki!
 
-[[my internal link|UtilityPackage-ref]]
+[[my internal link|UtilityPackage]]
 The following classes are included:
 1. class UtilityPackage(object): 
     Utility function package.
