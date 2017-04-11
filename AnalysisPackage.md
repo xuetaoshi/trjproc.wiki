@@ -7,36 +7,29 @@ Content
 
 * Methods:
     * [diss2csv()](#analysispackagediss2csv)  
-This method generates a summary spreadsheet (csv format) for dissociation identification array.
+generates a summary spreadsheet (csv format) for dissociation identification array.
     * [etot2csv()](#analysispackageetot2csv)  
-This method generates a summary spreadsheet (csv format) for total energy array.
+generates a summary spreadsheet (csv format) for total energy array.
     * [calc_bond()](#analysispackagecalc_bond)  
-This method calculates bond length for the atom pairs defined by select array, which is a python list of atomic
-    number pairs.
+calculates bond length for the atom pairs defined by select array, which is a python list of atomic number pairs.
     * [angle_between()](#analysispackageangle_between)  
-This method calculates the angle between vector v1 and vector v2. This is a vectorized implementation, therefore
-    v1, v2, and the result can be multi-dimensional arrays.
+calculates the angle between vector v1 and vector v2. 
     * [angle_signed()](#analysispackageangle_signed)  
-This method calculates the signed angle from vector v1 and vector v2 referenced to normal vector n. The sign of such
-    angle is determined by comparing the cross product (2-D or 3-D cross product) of v1 and v2 with normal vector n. If
-    this cross product is co-linear with normal vector n, the angle is positive; if anti-linear, negative. This is also
-    a vectorized implementation, therefore v1, v2, n, and the result can be multi-dimensional arrays.
+calculates the signed angle from vector v1 and vector v2 referenced to normal vector n. 
     * [calc_angle()](#analysispackagecalc_angle)  
-This This method calculates bond angles for the atom sets defined by select array, which is a python list of atomic
-    number tuples containing three atom numbers, representing three points in space, A, B, C. And the angle will be
-    defined as the angle from vector BA to vector BC.
+calculates bond angles for the atom sets defined by select array, which is a python list of atomic number tuples containing three atom numbers, representing three points in space, A, B, C. And the angle will be defined as the angle from vector BA to vector BC.
     * [rotation_matrix_given_axis()](#analysispackagerotation_matrix_given_axis)  
-The function of this method is to generate a 3-dimensional rotational matrix with a given rotation axis.
+generates a 3-dimensional rotational matrix with a given rotation axis.
     * [rotation_matrix_target_vector()](#analysispackagerotation_matrix_target_vector)  
-This method uses the above method to generate a rotation matrix. The axis of ration is calculated by
-        vector1 cross vector2, and the angle to rotate is the signed angle from vector1 to vector2. The result of such
-        rotation should make vector1 coincide with vector2.
+uses the above method to generate a rotation matrix. 
     * [cwt()](#analysispackagecwt)  
-This method calculates continuous wavelet transformation (CWT) for trajectory data based on dissociation
-        identification array. For general usage of CWT, simply use the wavelets module directly.  
-    The wavelets module is credited to https://github.com/aaren/wavelets by Aaron O'Leary.
+calculates continuous wavelet transformation (CWT) for trajectory data based on dissociation
+        identification array. 
 
-
+* Subclass: [class LinearRegression](#classAnalysisPackageLinearRegression)
+    * [Initialization](#initialization)
+    * 
+    
 
 
 ***
@@ -249,7 +242,7 @@ This method calculates continuous wavelet transformation (CWT) for trajectory da
         * power_sum: numpy array  
                  third return. Average power spectra over all trajectories in each dissociation channel.
 
-
+# class AnalysisPackage.LinearRegression
 * class AnalysisPackage.LinearRegression(object):  
     This class is a simple implementation (gradient decent) of two basic machine learning algorithms, linear regression
         and logistic regression. Due to fundamental similarity between these two algorithms, logistic regression is
@@ -268,6 +261,7 @@ This method calculates continuous wavelet transformation (CWT) for trajectory da
         If x and y are from training set, theta is optimized to reproduce Equation 1; if x is from actual problems with
         no answers, i.e. no y available, optimized theta is used to predict y by using Equation 1.
 
+    # Initialization
     * Initialization: AnalysisPackage.LinearRegression(x=None, y=None, random_init=True, feature_norm=True, cost_f=None,
                                                      hyp_f=None, grad_f=None)  
         * Parameters: 
@@ -296,6 +290,7 @@ This method calculates continuous wavelet transformation (CWT) for trajectory da
                         latter case, nothing need to be specified since these two types of regression have the same
                         symbolic gradient function.
 
+    # AnalysisPackage.LinearRegression.flag_ts_init
     * AnalysisPackage.LinearRegression.flag_ts_init = False  
         The flag signifying if the training set is initialized yet.
 
