@@ -1,7 +1,7 @@
 This is a package of numerous analysis methods.  
 
 ***
-Content
+# Content Table
 * [Initialization](#initialization)  
     The purpose of this initialization is to set up some commonly used input/output directory and constants.
 
