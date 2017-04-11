@@ -1,6 +1,6 @@
 Welcome to the trjproc wiki!
 
-The following classes are included:  
+The following classes are included: (click on the links to view individual documents)  
 1. class [[UtilityPackage(object)|UtilityPackage]]: 
     Utility function package.
 2. class [[FileRead(object)|FileRead]]:
