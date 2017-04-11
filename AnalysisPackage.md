@@ -434,11 +434,11 @@ calculates continuous wavelet transformation (CWT) for trajectory data based on 
                      Answer array, y. The answers predicted by optimized parameters array based on input feature array.
 
     # Example  
-        Here is a "real life" example where we attempt to decide which one out of a few pre-determined structures a
+    Here is a "real life" example where we attempt to decide which one out of a few pre-determined structures a
             certain molecular structure is the "most similar" to. The model molecule in this case is methane. There are
             five pre-determined structures with different symmetry: Td, D2d, C2v, C3v, and Cs.
 
-        Step 1: recognize the type of machine learning problem. Since we have pre-determined structures, these can serve
+    Step 1: recognize the type of machine learning problem. Since we have pre-determined structures, these can serve
             as training set, i.e. the data set in which we do have correct answers. This is called "supervised machine
             learning". Since we would like to classify a certain structure into 5 different groups. This is multi-class
             classification problem. The easiest algorithm is "one-vs-all" algorithm, in which case for each class we use
@@ -447,21 +447,21 @@ calculates continuous wavelet transformation (CWT) for trajectory data based on 
             0 and 1, i.e. the probability of one class instead of all other classes, for each class. The class that has
             the highest probability would then be taken as the final classification.
 
-        Step 2: decide the features. Intuitively, we noticed that there are patterns unique to each symmetry among the
+    Step 2: decide the features. Intuitively, we noticed that there are patterns unique to each symmetry among the
             6 H-C-H bond angles and 4 C-H bond lengths. These are the initial features. We have an additional function,
             AnalysisPackage.LinearRegression.gen_feature_TdD2dC2vC3vCs() to map these 10 features to 25 features
             in order to represent those recognized patterns. These are basically standard deviations and/or average
             values among different subgroups of the 6 H-C-H bond angles and 4 C-H bond lengths.
 
-        Step 3: decide the algorithm to optimize the parameters. Here we simply use the easiest to implement: gradient
+    Step 3: decide the algorithm to optimize the parameters. Here we simply use the easiest to implement: gradient
             descent.
 
-        Step 4: train the parameters, i.e. obtain 5 different sets of parameters corresponding to 5 classifiers.
+    Step 4: train the parameters, i.e. obtain 5 different sets of parameters corresponding to 5 classifiers.
 
-        Step 5: predict the answers, i.e. predict the probabilities of the structure being one class vs. all other
+    Step 5: predict the answers, i.e. predict the probabilities of the structure being one class vs. all other
             classes; then choose the class that has the highest probability.
 
-        Following lines are the code to implement these steps:
+    Following lines are the code to implement these steps:
 
             import trjproc
             import numpy as np
@@ -491,7 +491,7 @@ calculates continuous wavelet transformation (CWT) for trajectory data based on 
             theta = lr.train(alpha=0.01)
 
             # Load some test data (this example is the bond angles and bond lengths along a BOMD simulation trajectory).
-            test_data = np.loadtxt("time_angle_bonds_allpt_trj0.txt", skiprows=1)
+            test_data = np.loadtxt("example_angle_bonds.txt", skiprows=1)
 
             # Generate the features from bond angles and bond lengths similarly.
             test_rawfeature = lr.gen_feature_TdD2dC2vC3vCs(test_data)
