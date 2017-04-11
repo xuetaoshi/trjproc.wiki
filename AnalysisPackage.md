@@ -463,42 +463,42 @@ calculates continuous wavelet transformation (CWT) for trajectory data based on 
 
     Following lines are the code to implement these steps:
 
-            import trjproc
-            import numpy as np
+        import trjproc
+        import numpy as np
 
-            # Training set unprocessed features:
-            geom_Td = [109.47]*6+[1.09188]*4
-            geom_D2d = [96.4]*4+[141.0]*2+[1.1139]*4
-            geom_C2v = [54.6]+[114.2]*4+[125.0]+[1.0782]*2+[1.1745]*2
-            geom_C3v = [95.4]*3+[119.1]*3+[1.0829]*3+[1.3758]
-            geom_Cs = [91.6]*2+[101.3]*2+[141.0]*2+[1.1012, 1.1123, 1.1123, 1.1250]
-            data_raw = np.stack([geom_Td, geom_D2d, geom_C2v, geom_C3v, geom_Cs]) # Stack them to vectorize the run
+        # Training set unprocessed features:
+        geom_Td = [109.47]*6+[1.09188]*4
+        geom_D2d = [96.4]*4+[141.0]*2+[1.1139]*4
+        geom_C2v = [54.6]+[114.2]*4+[125.0]+[1.0782]*2+[1.1745]*2
+        geom_C3v = [95.4]*3+[119.1]*3+[1.0829]*3+[1.3758]
+        geom_Cs = [91.6]*2+[101.3]*2+[141.0]*2+[1.1012, 1.1123, 1.1123, 1.1250]
+        data_raw = np.stack([geom_Td, geom_D2d, geom_C2v, geom_C3v, geom_Cs]) # Stack them to vectorize the run
 
-            # The following is just a 5 by 5 identity matrix, corresponding to five classifiers and five classes.
-            y = np.eye(5, dtype=float)
+        # The following is just a 5 by 5 identity matrix, corresponding to five classifiers and five classes.
+        y = np.eye(5, dtype=float)
 
-            # Generate the features from bond angles and bond lengths.
-            x_rawfeature = trjproc.AnalysisPackage.LinearRegression.gen_feature_TdD2dC2vC3vCs(data_raw)
-            x = np.array([x_rawfeature, ]*5)  # Replicate x_rawfeature five times for the five classifiers
+        # Generate the features from bond angles and bond lengths.
+        x_rawfeature = trjproc.AnalysisPackage.LinearRegression.gen_feature_TdD2dC2vC3vCs(data_raw)
+        x = np.array([x_rawfeature, ]*5)  # Replicate x_rawfeature five times for the five classifiers
 
-            # Initialize LinearRegression instance. Feature scaling and random parameter initialization are done by
-            # default and the results are automatically stored in respective attributes.
-            lr = trjproc.AnalysisPackage.LinearRegression(x=x, y=y, cost_f="logistic",
-                                                          hyp_f="logistic")
+        # Initialize LinearRegression instance. Feature scaling and random parameter initialization are done by
+        # default and the results are automatically stored in respective attributes.
+        lr = trjproc.AnalysisPackage.LinearRegression(x=x, y=y, cost_f="logistic",
+                                                      hyp_f="logistic")
 
-            # Now train the parameters. The choice of alpha (learning rate) may need some tweaking before a satisfying
-            # convergence is achieved.
-            theta = lr.train(alpha=0.01)
+        # Now train the parameters. The choice of alpha (learning rate) may need some tweaking before a satisfying
+        # convergence is achieved.
+        theta = lr.train(alpha=0.01)
 
-            # Load some test data (this example is the bond angles and bond lengths along a BOMD simulation trajectory).
-            test_data = np.loadtxt("example_angle_bonds.txt", skiprows=1)
+        # Load some test data (this example is the bond angles and bond lengths along a BOMD simulation trajectory).
+        test_data = np.loadtxt("example_angle_bonds.txt", skiprows=1)
 
-            # Generate the features from bond angles and bond lengths similarly.
-            test_rawfeature = lr.gen_feature_TdD2dC2vC3vCs(test_data)
+        # Generate the features from bond angles and bond lengths similarly.
+        test_rawfeature = lr.gen_feature_TdD2dC2vC3vCs(test_data)
 
-            # Predict the answers
-            prediction_test = lr.predict(x=np.array([test_rawfeature, ] * 5), theta=theta)
+        # Predict the answers
+        prediction_test = lr.predict(x=np.array([test_rawfeature, ] * 5), theta=theta)
 
-            # Take the class with the highest probability among the five classifiers as the correct answer: 1 for Td,
-            # 2 for D2d, 3 for C2v, 4 for C3v, 5 for Cs, in the same order as was set up initially.
-            answers = np.argmax(prediction_test, axis=0)+1
+        # Take the class with the highest probability among the five classifiers as the correct answer: 1 for Td,
+        # 2 for D2d, 3 for C2v, 4 for C3v, 5 for Cs, in the same order as was set up initially.
+        answers = np.argmax(prediction_test, axis=0)+1
