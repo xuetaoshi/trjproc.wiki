@@ -26,11 +26,15 @@ uses the above method to generate a rotation matrix.
 calculates continuous wavelet transformation (CWT) for trajectory data based on dissociation
         identification array. 
 
-* Subclass: [class LinearRegression](#classAnalysisPackageLinearRegression)
+* Subclass: [class LinearRegression](#classanalysispackagelinearregression)
     * [Initialization](#initialization)
-    * 
-    
-
+    * [Attributes](#attributes)
+    * Methods:
+        * [init_training_set()](#linearregressioninit_training_set)
+        * [normlx()](#linearregressionnormlx)
+        * [train()](#linearregressiontrain)
+        * [predict()](#linearregressionpredict)
+    * [Example](#example)
 
 ***
 # Initialization
@@ -290,7 +294,7 @@ calculates continuous wavelet transformation (CWT) for trajectory data based on 
                         latter case, nothing need to be specified since these two types of regression have the same
                         symbolic gradient function.
 
-    # AnalysisPackage.LinearRegression.flag_ts_init
+    # Attributes
     * AnalysisPackage.LinearRegression.flag_ts_init = False  
         The flag signifying if the training set is initialized yet.
 
@@ -321,6 +325,7 @@ calculates continuous wavelet transformation (CWT) for trajectory data based on 
     * AnalysisPackage.LinearRegression.grad_f = None  
         Gradient function.
 
+    # LinearRegression.init_training_set()
     * AnalysisPackage.LinearRegression.init_training_set(x, y, random_init=True)  
         This method is used to initialize training set. In the case that feature and answer arrays were passed in during
             the initialization of the whole LinearRegression class, this method is not needed.
@@ -335,6 +340,7 @@ calculates continuous wavelet transformation (CWT) for trajectory data based on 
             * random_init: bool  
                         optional, default=True. Turn on random initialization of parameters.
 
+    # LinearRegression.normlx()
     * AnalysisPackage.LinearRegression.normlx(x, array_mean=None, xstd=None, gen_new=False)  
         This method does "feature scaling", which is advised to do in most cases. The feature array x will undergo the
             following process:
@@ -378,6 +384,7 @@ calculates continuous wavelet transformation (CWT) for trajectory data based on 
                      third return. Array standard deviation. This will also be stored in attribute
                      AnalysisPackage.LinearRegression.x_std.
 
+    # LinearRegression.train()
     * AnalysisPackage.LinearRegression.train(max_cycle=int(1e5), alpha=None, convergence=1e-5)  
         This method trains the parameters, theta, on a training set, using gradient descent algorithm.
         * Parameters: 
@@ -394,6 +401,7 @@ calculates continuous wavelet transformation (CWT) for trajectory data based on 
         * Returns: numpy array. 
                      Parameters (theta) array.
 
+    # LinearRegression.predict()
     * AnalysisPackage.LinearRegression.predict(hyp_f=None, x=None, theta=None, feature_norm=None, array_mean=None,
                                              xstd=None)  
         This method uses optimized theta array to predict y values by applying hypothesis function, h.
@@ -416,6 +424,7 @@ calculates continuous wavelet transformation (CWT) for trajectory data based on 
         * Returns: numpy array.
                      Answer array, y. The answers predicted by optimized parameters array based on input feature array.
 
+    # Example
     * Example:
   
         Here is a "real life" example where we attempt to decide which one out of a few pre-determined structures a
