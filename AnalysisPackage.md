@@ -2,17 +2,39 @@ This is a package of numerous analysis methods.
 
 ***
 Content
-* [Initialization](#initialization)
+* [Initialization](#initialization)  
+    The purpose of this initialization is to set up some commonly used input/output directory and constants.
+
 * Methods:
-    * [diss2csv()](#analysispackagediss2csv)
-    * [etot2csv()](#analysispackageetot2csv)
-    * [calc_bond()](#analysispackagecalc_bond)
-    * [angle_between()](#analysispackageangle_between)
-    * [angle_signed()](#analysispackageangle_signed)
-    * [calc_angle()](#analysispackagecalc_angle)
-    * [rotation_matrix_given_axis()](#analysispackagerotation_matrix_given_axis)
-    * [rotation_matrix_target_vector()](#analysispackagerotation_matrix_target_vector)
-    * [cwt()](#analysispackagecwt)
+    * [diss2csv()](#analysispackagediss2csv)  
+This method generates a summary spreadsheet (csv format) for dissociation identification array.
+    * [etot2csv()](#analysispackageetot2csv)  
+This method generates a summary spreadsheet (csv format) for total energy array.
+    * [calc_bond()](#analysispackagecalc_bond)  
+This method calculates bond length for the atom pairs defined by select array, which is a python list of atomic
+    number pairs.
+    * [angle_between()](#analysispackageangle_between)  
+This method calculates the angle between vector v1 and vector v2. This is a vectorized implementation, therefore
+    v1, v2, and the result can be multi-dimensional arrays.
+    * [angle_signed()](#analysispackageangle_signed)  
+This method calculates the signed angle from vector v1 and vector v2 referenced to normal vector n. The sign of such
+    angle is determined by comparing the cross product (2-D or 3-D cross product) of v1 and v2 with normal vector n. If
+    this cross product is co-linear with normal vector n, the angle is positive; if anti-linear, negative. This is also
+    a vectorized implementation, therefore v1, v2, n, and the result can be multi-dimensional arrays.
+    * [calc_angle()](#analysispackagecalc_angle)  
+This This method calculates bond angles for the atom sets defined by select array, which is a python list of atomic
+    number tuples containing three atom numbers, representing three points in space, A, B, C. And the angle will be
+    defined as the angle from vector BA to vector BC.
+    * [rotation_matrix_given_axis()](#analysispackagerotation_matrix_given_axis)  
+The function of this method is to generate a 3-dimensional rotational matrix with a given rotation axis.
+    * [rotation_matrix_target_vector()](#analysispackagerotation_matrix_target_vector)  
+This method uses the above method to generate a rotation matrix. The axis of ration is calculated by
+        vector1 cross vector2, and the angle to rotate is the signed angle from vector1 to vector2. The result of such
+        rotation should make vector1 coincide with vector2.
+    * [cwt()](#analysispackagecwt)  
+This method calculates continuous wavelet transformation (CWT) for trajectory data based on dissociation
+        identification array. For general usage of CWT, simply use the wavelets module directly.  
+    The wavelets module is credited to https://github.com/aaren/wavelets by Aaron O'Leary.
 
 
 
