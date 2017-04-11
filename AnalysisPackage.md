@@ -1,4 +1,12 @@
 This is a package of numerous analysis methods.  
+
+***
+Content
+* [Initialization](#Initialization)
+
+***
+
+# Initialization
 * Initialization: AnalysisPackage(dir_in, dir_out, ref_energy=None, energy_unit="Hartree")  
     The purpose of this initialization is to set up some commonly used input/output directory and constants.
     * Parameters: 
