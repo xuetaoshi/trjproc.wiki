@@ -26,17 +26,26 @@ uses the above method to generate a rotation matrix.
 calculates continuous wavelet transformation (CWT) for trajectory data based on dissociation
         identification array. 
 
-* Subclass: [class LinearRegression](#class-analysispackagelinearregression)
+* Subclass: [class LinearRegression](#class-analysispackagelinearregression)  
+    This class is a simple implementation (gradient decent) of two basic machine learning algorithms, linear regression
+        and logistic regression. Due to fundamental similarity between these two algorithms, logistic regression is
+        treated as a variation of linear regression.
+
     * [Initialization](#linearregression-initialization)
     * [Attributes](#attributes)
     * Methods:
-        * [init_training_set()](#linearregressioninit_training_set)
-        * [normlx()](#linearregressionnormlx)
-        * [train()](#linearregressiontrain)
-        * [predict()](#linearregressionpredict)
+        * [init_training_set()](#linearregressioninit_training_set)  
+        initializes training set. 
+        * [normlx()](#linearregressionnormlx)  
+        does "feature scaling".
+        * [train()](#linearregressiontrain)  
+        trains the parameters, theta, on a training set, using gradient descent algorithm.
+        * [predict()](#linearregressionpredict)  
+        uses optimized theta array to predict y values by applying hypothesis function, h.
     * [Example](#example)
-
 ***
+
+
 # Initialization
 * Initialization: AnalysisPackage(dir_in, dir_out, ref_energy=None, energy_unit="Hartree")  
     The purpose of this initialization is to set up some commonly used input/output directory and constants.
@@ -424,9 +433,7 @@ calculates continuous wavelet transformation (CWT) for trajectory data based on 
         * Returns: numpy array.
                      Answer array, y. The answers predicted by optimized parameters array based on input feature array.
 
-    # Example
-    * Example:
-  
+    # Example  
         Here is a "real life" example where we attempt to decide which one out of a few pre-determined structures a
             certain molecular structure is the "most similar" to. The model molecule in this case is methane. There are
             five pre-determined structures with different symmetry: Td, D2d, C2v, C3v, and Cs.
