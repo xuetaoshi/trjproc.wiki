@@ -74,7 +74,7 @@ calculates continuous wavelet transformation (CWT) for trajectory data based on 
         * time_step: float  
                     optional, default=0.25. Time step size in whatever unit the original data was using.
 
-# AnalysisPackage.etot2csv
+# AnalysisPackage.etot2csv()
 * AnalysisPackage.etot2csv(etot=None, name=None, pinpoint=None, avg=False, ref_energy=None, unit_out="kcal/mol")  
     This method generates a summary spreadsheet (csv format) for total energy array.
     * Parameters: 
