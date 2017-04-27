@@ -1,14 +1,9 @@
 Read Gaussian trajectory log file based on regex patterns and then do proper processing.
 
-* Initialization: FileRead(file_str="", n_atom=-1)  
+* Initialization: FileRead(n_atom=-1)  
     The initialization of this object will attempt to determine the number of atoms in the molecule and set up a pattern
     dictionary, partially based on the number of atoms.
     * Parameters: 
-        * file_str: string, python File object  
-                    optional. However, if both this and the next optional argument were not passed in during
-                    initialization, an error would be raised. This argument corresponds to either string of a log file,
-                    or the file handle of such file from which the initialization attempts to determine the number of
-                    atoms if not directly passed in by the next argument.
         * n_atom: integer  
                     optional, default=-1, which is a flag to signify this value was not directly passed in. This gives
                     the number of atoms in the molecule for the Gaussian log files to read.
