@@ -51,7 +51,7 @@ This is a bundle of tests: first test on Mulliken charges to detect very sudden 
                     jump occurs during the laser pulse. The actual threshold is threshold * pre_thresh.
     * Returns: a list of numpy arrays, each of which is a bool white list that signifies the points that behaved properly,
                  value=True, or improperly, value=False.
-
+    * Note: if laser pulse is not present, specify n_cutoff to 1 instead of 0. Since n_cutoff=0 means no screening will be done to the data. 
 * TrjScreen.screen_bundle(etot, mlk=None, mlk_test_results=None, mlk_trunc=True, n_cutoff=374, charge_threshold=0.9,
                         n_threshold=94, threshold=0.01, pre_thresh=100)   
     This method combines the previous two tests. All the parameters are kept the same as in the previous two methods.
