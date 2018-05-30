@@ -204,7 +204,7 @@ calculates continuous wavelet transformation (CWT) for trajectory data based on 
 
 # AnalysisPackage.rotation_matrix_target_vector()
 * AnalysisPackage.rotation_matrix_target_vector(vector1, vector2)  
-    This method uses the above method to generate a rotation matrix. The axis of ration is calculated by
+    This method uses the above method to generate a rotation matrix. The axis of rotation is calculated by
         vector1 cross vector2, and the angle to rotate is the signed angle from vector1 to vector2. The result of such
         rotation should make vector1 coincide with vector2.
     * Parameters: 
